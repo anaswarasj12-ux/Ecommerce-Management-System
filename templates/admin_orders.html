@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Manage Orders</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .navigation {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .navigation a {
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .navigation .logout {
+            background: #dc3545;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 25px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #222;
+            color: white;
+        }
+
+        select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 9px 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .navigation {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Admin Dashboard 📦</h1>
+
+    <div class="navigation">
+
+        <a href="{{ url_for('home') }}">
+            View Website
+        </a>
+
+        <a href="{{ url_for('admin_products') }}">
+            Manage Products
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}" class="logout">
+            Logout
+        </a>
+
+    </div>
+
+    <div class="container">
+
+        <h2>Manage Customer Orders</h2>
+
+        {% if orders %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer ID</th>
+                        <th>Order Date</th>
+                        <th>Total Amount</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>{{ order.order_id }}</td>
+
+                        <td>{{ order.customer_id }}</td>
+
+                        <td>{{ order.order_date }}</td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(order.total_amount) }}
+                        </td>
+
+                        <td class="status">
+                            {{ order.order_status }}
+                        </td>
+
+                        <td>
+
+                            <form
+                                action="{{ url_for('update_order_status', order_id=order.order_id) }}"
+                                method="POST">
+
+                                <select name="order_status" required>
+
+                                    {% for status in [
+                                        'Pending',
+                                        'Processing',
+                                        'Shipped',
+                                        'Delivered',
+                                        'Cancelled'
+                                    ] %}
+
+                                    <option
+                                        value="{{ status }}"
+                                        {% if order.order_status == status %}
+                                        selected
+                                        {% endif %}>
+
+                                        {{ status }}
+
+                                    </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+                                <button type="submit">
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+            <p>No orders found.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

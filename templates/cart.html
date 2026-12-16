@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 20px 0;
+            line-height: 2.5;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            color: #2878d0;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2878d0;
+            color: white;
+        }
+
+        img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        button {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .quantity {
+            background: #2878d0;
+        }
+
+        .remove {
+            background: #dc3545;
+        }
+
+        .checkout {
+            background: #198754;
+            padding: 12px 20px;
+            font-size: 16px;
+        }
+
+        .bottom {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #2878d0;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                padding: 12px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 650px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 My Shopping Cart</h1>
+
+    <div class="navigation">
+        <a href="{{ url_for('home') }}">🏠 Home</a> |
+        <a href="{{ url_for('products') }}">🛍️ Products</a> |
+        <a href="{{ url_for('my_orders') }}">📦 My Orders</a> |
+        <a href="{{ url_for('my_account') }}">👤 My Account</a>
+    </div>
+
+    {% if cart_items %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in cart_items %}
+
+            <tr>
+
+                <td>
+                    <img
+                        src="{{ item.image_url or url_for('static', filename='images/default.jpg') }}"
+                        onerror="this.onerror=null; this.src='https://placehold.co/100x100?text=No+Image';"
+                        alt="{{ item.product_name }}"
+                    >
+                </td>
+
+                <td>{{ item.product_name }}</td>
+
+                <td>₹{{ "%.2f"|format(item.price) }}</td>
+
+                <td>
+
+                    <form method="POST"
+                          action="{{ url_for('decrease_cart', cart_item_id=item.cart_item_id) }}"
+                          style="display:inline;">
+
+                        <button class="quantity" type="submit">−</button>
+
+                    </form>
+
+                    {{ item.quantity }}
+
+                    <form method="POST"
+                          action="{{ url_for('increase_cart', cart_item_id=item.cart_item_id) }}"
+                          style="display:inline;">
+
+                        <button
+                            class="quantity"
+                            type="submit"
+                            {% if item.quantity >= item.stock_quantity %}disabled{% endif %}
+                        >+</button>
+
+                    </form>
+
+                </td>
+
+                <td>₹{{ "%.2f"|format(item.subtotal) }}</td>
+
+                <td>
+
+                    <form method="POST"
+                          action="{{ url_for('remove_cart', cart_item_id=item.cart_item_id) }}">
+
+                        <button class="remove" type="submit">
+                            Remove
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+    <div class="bottom">
+
+        <a href="{{ url_for('products') }}">
+            ← Continue Shopping
+        </a>
+
+        <h2>Total: ₹{{ "%.2f"|format(total) }}</h2>
+
+        <a href="{{ url_for('checkout') }}">
+            <button class="checkout" type="button">
+                Proceed to Checkout
+            </button>
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        <h2>Your cart is empty!</h2>
+
+        <p>Add products to your cart to get started.</p>
+
+        <a href="{{ url_for('products') }}">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

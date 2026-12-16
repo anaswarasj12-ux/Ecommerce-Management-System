@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #c0392b;
+            text-align: center;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 2.5;
+        }
+
+        .navigation a {
+            color: #2878d0;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #922b21;
+        }
+
+        .warning {
+            color: #c0392b;
+            background: #fdecea;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2878d0;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Delete My Account</h2>
+
+    <div class="navigation">
+        <a href="{{ url_for('home') }}">Home</a> |
+        <a href="{{ url_for('products') }}">Products</a> |
+        <a href="{{ url_for('my_account') }}">My Account</a>
+    </div>
+
+    <hr>
+
+    <p class="warning">
+        <strong>Warning:</strong> This action cannot be undone.
+        Your account will be deleted if you confirm.
+    </p>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST"
+          onsubmit="return confirm('Are you sure you want to delete your account?');">
+
+        <label>Enter Current Password</label>
+
+        <input
+            type="password"
+            name="current_password"
+            required
+        >
+
+        <button type="submit">Delete My Account</button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('my_account') }}">
+        Cancel and Go Back
+    </a>
+
+</div>
+
+</body>
+</html>

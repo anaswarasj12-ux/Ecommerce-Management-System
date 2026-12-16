@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Account</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .account-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .navigation {
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 2.5;
+        }
+
+        .navigation a {
+            color: #2878d0;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        .detail {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: inline-block;
+            width: 150px;
+            color: #555;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 5px;
+            background: #2878d0;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .buttons a:hover {
+            opacity: 0.85;
+        }
+
+        .delete-button {
+            background: #c0392b !important;
+        }
+
+        .logout-button {
+            background: #555 !important;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+
+            .account-container {
+                padding: 20px;
+            }
+
+            .detail strong {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="account-container">
+
+    <h2>👤 My Account</h2>
+
+    <div class="navigation">
+        <a href="{{ url_for('home') }}">🏠 Home</a> |
+        <a href="{{ url_for('products') }}">🛍️ Products</a> |
+        <a href="{{ url_for('view_cart') }}">🛒 Cart</a> |
+        <a href="{{ url_for('customer_dashboard') }}">Dashboard</a>
+    </div>
+
+    <hr>
+
+    <div class="detail">
+        <strong>Customer ID:</strong>
+        {{ customer.customer_id }}
+    </div>
+
+    <div class="detail">
+        <strong>Full Name:</strong>
+        {{ customer.full_name }}
+    </div>
+
+    <div class="detail">
+        <strong>Email:</strong>
+        {{ customer.email }}
+    </div>
+
+    <div class="detail">
+        <strong>Phone:</strong>
+        {{ customer.phone or "Not provided" }}
+    </div>
+
+    <div class="detail">
+        <strong>Registered On:</strong>
+        {{ customer.created_at }}
+    </div>
+
+    <div class="buttons">
+
+        <a href="{{ url_for('edit_profile') }}">
+            Edit Profile
+        </a>
+
+        <a href="{{ url_for('change_password') }}">
+            Change Password
+        </a>
+
+        <a href="{{ url_for('my_orders') }}">
+            My Orders
+        </a>
+
+        <a href="{{ url_for('products') }}">
+            Continue Shopping
+        </a>
+
+        <a href="{{ url_for('delete_account') }}"
+           class="delete-button">
+            Delete My Account
+        </a>
+
+        <a href="{{ url_for('customer_logout') }}"
+           class="logout-button">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

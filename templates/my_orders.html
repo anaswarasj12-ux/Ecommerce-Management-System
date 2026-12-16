@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 20px 0;
+            line-height: 2.5;
+        }
+
+        .navigation a {
+            color: #2563eb;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .order-card p {
+            margin: 12px 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff0c2;
+            color: #8a6200;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .details {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .details:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .shop-button {
+            display: inline-block;
+            background: #16834a;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 12px;
+            }
+
+            .order-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Orders 📦</h1>
+
+    <div class="navigation">
+        <a href="{{ url_for('home') }}">🏠 Home</a> |
+        <a href="{{ url_for('products') }}">🛍️ Products</a> |
+        <a href="{{ url_for('view_cart') }}">🛒 Cart</a> |
+        <a href="{{ url_for('my_account') }}">👤 My Account</a>
+    </div>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <h2>Order #{{ order.order_id }}</h2>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ order.order_date }}
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ "%.2f"|format(order.total_amount) }}
+            </p>
+
+            <p>
+                <strong>Order Status:</strong>
+                <span class="status">
+                    {{ order.order_status }}
+                </span>
+            </p>
+
+            <a
+                href="{{ url_for('order_details', order_id=order.order_id) }}"
+                class="details">
+                View Details
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Orders Yet!</h2>
+            <p>Your orders will appear here.</p>
+
+            <a href="{{ url_for('products') }}" class="shop-button">
+                Start Shopping
+            </a>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('products') }}" class="back">
+        ← Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

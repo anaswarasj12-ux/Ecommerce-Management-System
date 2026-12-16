@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - E-commerce Store</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 25px;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 20px 0;
+            line-height: 2.5;
+        }
+
+        .navigation a {
+            color: #16834a;
+            text-decoration: none;
+            margin: 0 8px;
+            font-weight: bold;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+            color: #16834a;
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background-color: #16834a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #116638;
+        }
+
+        .note {
+            background: #fff8e1;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #16834a;
+            text-decoration: none;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 18px;
+            }
+
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛍️ Checkout</h1>
+
+    <div class="navigation">
+        <a href="{{ url_for('home') }}">🏠 Home</a> |
+        <a href="{{ url_for('products') }}">Products</a> |
+        <a href="{{ url_for('view_cart') }}">🛒 Cart</a> |
+        <a href="{{ url_for('my_orders') }}">📦 My Orders</a>
+    </div>
+
+    <hr>
+
+    <h2>Order Summary</h2>
+
+    {% for item in cart_items %}
+
+        <div class="product">
+            <span>
+                {{ item.product_name }}
+                × {{ item.quantity }}
+            </span>
+
+            <span>
+                ₹{{ "%.2f"|format(item.price * item.quantity) }}
+            </span>
+        </div>
+
+    {% else %}
+
+        <p>Your cart is empty.</p>
+
+    {% endfor %}
+
+    <div class="total">
+        Total: ₹{{ "%.2f"|format(total) }}
+    </div>
+
+    <hr>
+
+    <h2>Delivery Details</h2>
+
+    <form method="POST" action="{{ url_for('checkout') }}">
+
+        <label for="delivery_address">
+            Delivery Address
+        </label>
+
+        <textarea
+            id="delivery_address"
+            name="delivery_address"
+            rows="4"
+            placeholder="Enter your complete delivery address"
+            required></textarea>
+
+        <label for="payment_method">
+            Select Payment Method
+        </label>
+
+        <select
+            id="payment_method"
+            name="payment_method"
+            required>
+
+            <option value="">Choose Payment Method</option>
+            <option value="UPI">UPI (Simulation)</option>
+            <option value="Card">Card (Simulation)</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+
+        </select>
+
+        <div class="note">
+            This is a demonstration checkout.
+            No real payment will be processed.
+            Never enter actual card details or UPI PIN.
+        </div>
+
+        <button type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('view_cart') }}">
+        ← Back to Cart
+    </a>
+
+</div>
+
+</body>
+</html>
